@@ -1,0 +1,6 @@
+Package  Version
+-------- -------
+asgiref  3.13.0
+Django   6.1.4
+pip      26.1.2
+sqlparse 0.6.1
