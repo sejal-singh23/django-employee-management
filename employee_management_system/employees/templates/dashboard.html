@@ -1,12 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Employee</title>
+    <title>Dashboard</title>
 </head>
+
 <body>
     <h1>Employee Dashboard</h1>
-    <a href="http://localhost:8000/employee_dashboard/add_employee">Add Employee</a>
+    <div class="navbar">
+        <a href="http://localhost:8000/employee_dashboard/add_employee">Add Employee</a>
+        <a href="http://localhost:8000/employee_dashboard/delete_employee">Delete Employee</a>
+        <a href="http://localhost:8000/employee_dashboard/update_employee">Update Employee</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.emp_id }}</td>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.age }}</td>
+                <td>{{ emp.department }}</td>
+                <td>{{ emp.salary }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
 </body>
+
 </html>

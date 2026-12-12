@@ -5,28 +5,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Employee</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
 </head>
 
+<style>
+    .form-container {
+        border: 2px red solid;
+        margin: 5vh;
+        padding: 5vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        width: 350px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .form-group input {
+        padding: 8px;
+        font-size: 16px;
+    }
+
+    .submit-container {
+        display: flex;
+        justify-content: center;
+    }
+
+    button {
+        height: auto;
+        width: auto;
+        padding: 5px 30px;
+        cursor: pointer;
+        font-size: larger;
+
+    }
+</style>
+
 <body>
-    <h1>Employees will be added from here</h1>
-    <div>
-        <form action="http://localhost:8000/employee_dashboard/insert_employee/" method="post">
+    <h1>Add Employee</h1>
+    <a href="http://localhost:8000/employee_dashboard/">Go Back</a>
+    <div class="form-container">
+        <form action="http://localhost:8000/employee_dashboard/add_employee/" method="post">
 
             {% csrf_token %}
 
-            Enter Employee ID: <input type="number" name="emp_id" id="" required> <br>
+            <div class="form-group">
+                <label for="emp-id-input">Enter Employee ID:</label>
+                <input type="number" name="emp_id" id="emp-id-input" required>
+            </div>
 
-            Enter Name: <input type="text" name="name" id="" pattern="[a-zA-Z ]+" required> <br>
+            <div class="form-group">
+                <label for="name-input">Enter Name:</label>
+                <input type="text" name="name" id="name-input" pattern="[a-zA-Z ]+" required>
+            </div>
 
-            Enter Age: <input type="number" name="age" id="" required> <br>
+            <div class="form-group">
+                <label for="age-input">Enter Age:</label>
+                <input type="number" name="age" id="age-input" required>
+            </div>
 
-            Enter Department: <input type="text" name="department" id="" required> <br>
+            <div class="form-group">
+                <label for="dept-input">Enter Department:</label>
+                <input type="text" name="department" id="dept-input" required>
+            </div>
 
-            Enter Salary: <input type="number" name="salary" id="" required> <br>
-            
-            <button type="submit">Submit</button>
+            <div class="form-group">
+                <label for="salary-input">Enter Salary:</label>
+                <input type="number" name="salary" id="salary-input" required>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit">Submit</button>
+            </div>
+
         </form>
     </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <script>
+                alert("{{ message|escapejs }}");
+            </script>
+        {% endfor %}
+    {% endif %}
 </body>
 
 </html>
