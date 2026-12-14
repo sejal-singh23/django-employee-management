@@ -3,6 +3,8 @@
 A role-based Employee Management System designed to manage employee records, organizational hierarchy, attendance, leave requests, payroll, and employee documents through a centralized platform.
 Name for the app/platform may/may not be decided later.
 
+[Project and Learning Journey](https://youtube.com/playlist?list=PLDYUiWHCXfWs&si=F5nWX8qP0oAEfGV2)
+
 ## Core Features
 ### 1. Employee Management
 - CRUD operations for records of employee, departments and roles.
