@@ -5,66 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Employee</title>
-    <!-- <link rel="stylesheet" href="style.css"> -->
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/style.css' %}">
+
 </head>
-
-<style>
-    .form-container {
-        border: 2px red solid;
-        margin: 5vh;
-        padding: 5vh;
-
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    form {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-
-        width: 350px;
-    }
-
-    .form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .form-group input {
-        padding: 8px;
-        font-size: 16px;
-    }
-
-    .submit-container {
-        display: flex;
-        justify-content: center;
-    }
-
-    button {
-        height: auto;
-        width: auto;
-        padding: 5px 30px;
-        cursor: pointer;
-        font-size: larger;
-
-    }
-</style>
 
 <body>
     <h1>Update Employee</h1>
-    <a href="http://localhost:8000/employee_dashboard/">Go Back</a>
+    <a href="{% url "employees:dashboard" %}">Go Back</a>
     <div class="form-container">
-        <form action="http://localhost:8000/employee_dashboard/update_employee/" method="post">
+        <form action="{% url "employees:update_employee" emp_id %}" method="post">
 
             {% csrf_token %}
 
+            {% for element in form %}
+
             <div class="form-group">
-                <label for="emp-id-input">Enter Employee ID:</label>
-                <input type="number" name="emp_id" id="emp-id-input" required>
+                {{ element.label}}
+                {{ element }}
+                {{ element.errors }}
+                <!-- element.help_text -->
             </div>
+
+            {% endfor %}
 
             <div class="submit-container">
                 <button type="submit">Submit</button>

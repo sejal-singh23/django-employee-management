@@ -10,9 +10,7 @@
 <body>
     <h1>Employee Dashboard</h1>
     <div class="navbar">
-        <a href="http://localhost:8000/employee_dashboard/add_employee">Add Employee</a>
-        <a href="http://localhost:8000/employee_dashboard/delete_employee">Delete Employee</a>
-        <a href="http://localhost:8000/employee_dashboard/update_employee">Update Employee</a>
+        <a href="{% url 'employees:add_employee' %}">Add Employee</a>
     </div>
     <table>
         <thead>
@@ -33,6 +31,8 @@
                 <td>{{ emp.age }}</td>
                 <td>{{ emp.department }}</td>
                 <td>{{ emp.salary }}</td>
+                <td> <a href="{% url 'employees:delete_employee' emp.emp_id %}">Delete</a> </td>
+                <td> <a href="{% url 'employees:update_employee' emp.emp_id %}">Update</a> </td>
             </tr>
             {% endfor %}
         </tbody>

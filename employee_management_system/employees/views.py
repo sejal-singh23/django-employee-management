@@ -1,6 +1,7 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .models import Employee
+from .forms import EmployeeForm
 
 def dashboard(request):
     employees = Employee.objects.all()
@@ -8,70 +9,44 @@ def dashboard(request):
 
 def add_employee(request):
     if request.method == "POST":
-        emp_id = request.POST.get("emp_id")
 
-        if Employee.objects.filter(emp_id = emp_id).exists():
-            messages.error(request, "Employee ID already Exists")
-            return redirect("add_employee")
+        form = EmployeeForm(request.POST)
+        
+        if form.is_valid():
+            form.save()
+            return redirect("employees:dashboard")
 
-        name = request.POST.get("name")
-        age = request.POST.get("age")
-        department = request.POST.get("department")
-        salary = request.POST.get("salary")
+        return render(request, "add_employee.html", {"form": form})
+    
+    new_id = Employee.objects.last().emp_id + 1
 
-        Employee.objects.create(emp_id = emp_id, name = name, age = age,
-                                department = department, salary = salary)
+    form = EmployeeForm(initial={"emp_id" : new_id})
+    
+    return render(request, "add_employee.html", {"form": form})
 
-        return redirect("dashboard")
+def delete_employee(request, emp_id):
+    employee = get_object_or_404(Employee, emp_id = emp_id)
 
-    return render(request, "add_employee.html")
-
-def delete_employee(request):
     if request.method == "POST":
-        emp_id = request.POST.get("emp_id")
+        employee.delete()
+        return redirect("employees:dashboard")
 
-        if not Employee.objects.filter(emp_id = emp_id).exists():
-            messages.error(request, "Employee ID does not exists")
-            return redirect("delete_employee")
+    return render(request, "delete_confirmation.html", {"employee" : employee})
 
-        Employee.objects.filter(emp_id = emp_id).delete()
+def update_employee(request, emp_id):
 
-        return redirect("dashboard")
+    employee = get_object_or_404(Employee, emp_id = emp_id)
 
-    return render(request, "delete_employee.html")
-
-def update_employee(request):
     if request.method == "POST":
-        emp_id = request.POST.get("emp_id")
+        form = EmployeeForm(request.POST, instance=employee)
+        
+        if form.is_valid():
+            form.save()
+            return redirect('employees:dashboard')
 
-        if not Employee.objects.filter(emp_id = emp_id).exists():
-            messages.error(request, "Employee ID does not exists")
-            return redirect("update_employee")
+        return render(request, "add_employee.html", {"form": form})
 
-        employee = Employee.objects.get(emp_id = emp_id)
+    else:
+        form = EmployeeForm(instance=employee)
 
-        return render(request, "employee_details.html", {"employee" : employee})
-
-    return render(request, "update_employee.html")
-
-def new_details(request):
-    if not request.method == "POST":
-        return redirect("dashboard")
-
-    emp_id = request.POST.get("emp_id")
-    name = request.POST.get("name")
-    age = request.POST.get("age")
-    department = request.POST.get("department")
-    salary = request.POST.get("salary")
-
-    employee = Employee.objects.get(emp_id = emp_id)
-
-    employee.name = name
-    employee.age = age 
-    employee.department = department
-    employee.salary = salary 
-
-    employee.save()
-
-    return redirect("dashboard")
-
+    return render(request, "update_employee.html", {"form" : form, "emp_id" : emp_id})
