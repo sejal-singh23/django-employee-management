@@ -1,0 +1,42 @@
+.form-container {
+    border: 2px red solid;
+    margin: 5vh;
+    padding: 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 350px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group input {
+    padding: 8px;
+    font-size: 16px;
+}
+
+.submit-container {
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    height: auto;
+    width: auto;
+    padding: 5px 30px;
+    cursor: pointer;
+    font-size: larger;
+
+}
