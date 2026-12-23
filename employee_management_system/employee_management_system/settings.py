@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-a*8sxp+5*7a*xt&o6g+nm(uvc6p+jdqy&2%mf@xk0z3)y*9&b5
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
 # Application definition
@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'employees',
     'departments',
 ]
+
+STATIC_URL = 'static/'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

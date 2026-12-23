@@ -5,28 +5,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Employee</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/style.css' %}">
+
 </head>
 
 <body>
-    <h1>Employees will be added from here</h1>
-    <div>
-        <form action="http://localhost:8000/employee_dashboard/insert_employee/" method="post">
+    <h1>Add Employee</h1>
+    <a href="{% url "employees:dashboard" %}">Go Back</a>
+
+    <div class="form-container">
+        <form action="{% url "employees:add_employee" %}" method="post">
 
             {% csrf_token %}
+                
+            {% for element in form %}
 
-            Enter Employee ID: <input type="number" name="emp_id" id="" required> <br>
+            <div class="form-group">
+                {{ element.label}}
+                {{ element }}
+                {{ element.errors }}
+                <!-- element.help_text -->
+            </div>
 
-            Enter Name: <input type="text" name="name" id="" pattern="[a-zA-Z ]+" required> <br>
+            {% endfor %}
 
-            Enter Age: <input type="number" name="age" id="" required> <br>
+            <div class="submit-container">
+                <button type="submit">Submit</button>
+            </div>
 
-            Enter Department: <input type="text" name="department" id="" required> <br>
-
-            Enter Salary: <input type="number" name="salary" id="" required> <br>
-            
-            <button type="submit">Submit</button>
         </form>
     </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <script>
+                alert("{{ message|escapejs }}");
+            </script>
+        {% endfor %}
+    {% endif %}
 </body>
 
 </html>

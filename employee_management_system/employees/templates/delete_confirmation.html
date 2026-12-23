@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Employee</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/style.css' %}">
+
+</head>
+
+<body>
+    <h1>Delete Employee</h1>
+    <div class="form-container">
+        <form action="{% url 'employees:delete_employee' employee.emp_id %}" method="post">
+            {% csrf_token %}
+
+            <p>
+                ID : {{ employee.emp_id }} <br>
+                Name : {{ employee.name }} <br>
+                Salary : {{ employee.salary }} <br>
+            </p>
+
+            <p>Are you sure you want to delete this employee?</p>
+
+            <button type="submit">Yes, Delete</button>
+
+            <a href="{% url 'employees:dashboard' %}">No, Go Back</a>
+        </form>
+    </div>
+
+</body>
+
+</html>
