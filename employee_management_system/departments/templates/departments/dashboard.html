@@ -1,7 +1,9 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="{% static 'departments/style.css' %}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Departments</title>
@@ -9,6 +11,11 @@
 
 <body>
     <h1>Departments Dashboard</h1>
+    <form method="GET">
+        <input type="text" name="search" placeholder="search by id,name or location"
+        value="{{search_query}}">
+        <button type = "submit">search</button>
+    </form>
     <a href="http://localhost:8000/departments_dashboard/add_departments">Add Departments</a>
 
     <h1>All Departments</h1>

@@ -14,7 +14,7 @@
 
             {% csrf_token %}
 
-            Enter departments ID: <input type="number" name="dept_id" id="" required> <br>
+            Enter departments ID: <input type="number" name="dept_id" id="" value="{{key}}"  required  readonly> <br>
 
             Enter Name: <input type="text" name="name" id="" pattern="[a-zA-Z ]+" required> <br>
 

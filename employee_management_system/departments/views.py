@@ -1,15 +1,25 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .models import Department
+from django.db.models import Q
 
 # Create your views here.
 
 def dashboard(request):
+    search_query = request.GET.get("search","").strip()
+
     departments = Department.objects.all()
-    return render(request, "departments/dashboard.html",{"departments" : departments})
+    if search_query:
+        departments = departments.filter(
+            Q(name__icontains = search_query) | 
+            Q(location__icontains = search_query) |
+            Q(dept_id__icontains = search_query)
+        )
+    return render(request, "departments/dashboard.html",{"departments" : departments,"search_query": search_query})
 
 def add_departments(request):
-    return render(request, "departments/add_departments.html")
+    total = Department.objects.last().dept_id
+    return render(request, "departments/add_departments.html", {"key" : total+1})
 
 def insert_departments(request):
     
